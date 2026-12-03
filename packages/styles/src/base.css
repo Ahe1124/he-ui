@@ -1,0 +1,94 @@
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--he-border-1);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--he-bg);
+    color: var(--he-text-1);
+    font-family:
+      "Inter",
+      "PingFang SC",
+      "Hiragino Sans GB",
+      "Microsoft YaHei",
+      system-ui,
+      -apple-system,
+      sans-serif;
+    line-height: 1.5;
+    transition:
+      background-color var(--he-duration-base) var(--he-ease-fluid),
+      color var(--he-duration-base) var(--he-ease-fluid);
+  }
+
+  ::selection {
+    background-color: var(--he-brand-soft);
+    color: var(--he-text-1);
+  }
+}
+
+.he-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.he-focus-ring:focus-visible,
+.he-focus-ring[data-focus-visible="true"] {
+  outline: 2px solid var(--he-focus);
+  outline-offset: var(--he-ring-offset);
+}
+
+@keyframes he-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes he-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes he-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes he-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

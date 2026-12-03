@@ -1,0 +1,39 @@
+{
+  "name": "@he-ui/react",
+  "version": "0.1.0",
+  "description": "Commerce-grade React 19 UI component library combining HeroUI v3, Arco Design, and Xianyu design standards",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0"
+  },
+  "dependencies": {
+    "@he-ui/styles": "workspace:*",
+    "clsx": "^2.1.1",
+    "react-aria-components": "^1.8.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.2"
+  }
+}

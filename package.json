@@ -1,0 +1,13 @@
+{
+  "name": "he-ui-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.10.0",
+  "scripts": {
+    "dev": "pnpm --filter @he-ui/docs dev",
+    "build:lib": "pnpm --filter @he-ui/react build",
+    "build:docs": "pnpm --filter @he-ui/docs build",
+    "build": "pnpm run build:lib && pnpm run build:docs",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

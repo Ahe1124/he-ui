@@ -1,0 +1,276 @@
+/* ==========================================================================
+   He UI Design Tokens — OKLCH Engine + Arco 4-Tier Neutrals + Xianyu Commerce
+   ========================================================================== */
+
+@layer base {
+  :root,
+  :host {
+    /* Spacing & Geometry Primitives */
+    --he-spacing: 0.25rem;
+    --he-border-width: 1px;
+    --he-disabled-opacity: 0.48;
+    --he-ring-offset: 2px;
+
+    /* Default Radius Axis: balanced */
+    --he-radius: 0.5rem;
+    --he-radius-xs: calc(var(--he-radius) * 0.5);
+    --he-radius-sm: calc(var(--he-radius) * 0.75);
+    --he-radius-md: var(--he-radius);
+    --he-radius-lg: calc(var(--he-radius) * 1.5);
+    --he-radius-xl: calc(var(--he-radius) * 2);
+    --he-radius-2xl: calc(var(--he-radius) * 2.5);
+    --he-radius-pill: 9999px;
+    --he-radius-control: var(--he-radius-lg);
+    --he-radius-card: var(--he-radius-xl);
+
+    /* Default Density Axis: comfortable */
+    --he-control-h-sm: 30px;
+    --he-control-h-md: 36px;
+    --he-control-h-lg: 44px;
+    --he-card-pad: 16px;
+    --he-table-py: 11px;
+    --he-table-px: 14px;
+
+    /* Zero-Runtime Motion Curves (HeroUI / Apple Fluid) */
+    --he-ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+    --he-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --he-duration-fast: 120ms;
+    --he-duration-base: 220ms;
+    --he-duration-slow: 360ms;
+
+    /* Default Skin: xianyu (闲鱼曜石黄 / Idle Gold) */
+    --he-brand: oklch(0.905 0.188 97.5);
+    --he-brand-foreground: oklch(0.165 0.008 260);
+
+    --he-ink: oklch(0.175 0.008 260);
+    --he-ink-foreground: oklch(0.985 0 0);
+
+    --he-trade: oklch(0.615 0.225 27.5);
+    --he-trade-foreground: oklch(0.99 0 0);
+
+    --he-trust: oklch(0.665 0.165 162);
+    --he-trust-foreground: oklch(0.99 0 0);
+
+    --he-credit: oklch(0.59 0.195 255);
+    --he-credit-foreground: oklch(0.99 0 0);
+
+    --he-warning: oklch(0.77 0.165 72);
+    --he-warning-foreground: oklch(0.18 0.01 260);
+
+    --he-danger: oklch(0.605 0.22 25);
+    --he-danger-foreground: oklch(0.99 0 0);
+  }
+
+  /* ---- Radius Axis Presets ---- */
+  [data-radius="sharp"] {
+    --he-radius: 0.25rem;
+    --he-radius-control: var(--he-radius-md);
+    --he-radius-card: var(--he-radius-lg);
+  }
+
+  [data-radius="balanced"] {
+    --he-radius: 0.5rem;
+    --he-radius-control: var(--he-radius-lg);
+    --he-radius-card: var(--he-radius-xl);
+  }
+
+  [data-radius="soft"] {
+    --he-radius: 0.75rem;
+    --he-radius-control: var(--he-radius-pill);
+    --he-radius-card: var(--he-radius-2xl);
+  }
+
+  /* ---- Density Axis Presets ---- */
+  [data-density="compact"] {
+    --he-control-h-sm: 26px;
+    --he-control-h-md: 32px;
+    --he-control-h-lg: 38px;
+    --he-card-pad: 12px;
+    --he-table-py: 7px;
+    --he-table-px: 12px;
+  }
+
+  [data-density="comfortable"] {
+    --he-control-h-sm: 30px;
+    --he-control-h-md: 36px;
+    --he-control-h-lg: 44px;
+    --he-card-pad: 16px;
+    --he-table-py: 11px;
+    --he-table-px: 14px;
+  }
+
+  [data-density="spacious"] {
+    --he-control-h-sm: 34px;
+    --he-control-h-md: 42px;
+    --he-control-h-lg: 50px;
+    --he-card-pad: 20px;
+    --he-table-py: 14px;
+    --he-table-px: 16px;
+  }
+
+  /* ---- Built-in E-Commerce Skins ---- */
+  [data-skin="xianyu"] {
+    --he-brand: oklch(0.905 0.188 97.5);
+    --he-brand-foreground: oklch(0.165 0.008 260);
+    --he-trade: oklch(0.615 0.225 27.5);
+  }
+
+  [data-skin="dewu"] {
+    --he-brand: oklch(0.755 0.148 184);
+    --he-brand-foreground: oklch(0.145 0.01 220);
+    --he-trade: oklch(0.585 0.205 26);
+  }
+
+  [data-skin="rednote"] {
+    --he-brand: oklch(0.61 0.225 22);
+    --he-brand-foreground: oklch(0.99 0 0);
+    --he-trade: oklch(0.61 0.225 22);
+  }
+
+  [data-skin="enterprise"] {
+    --he-brand: oklch(0.585 0.205 258);
+    --he-brand-foreground: oklch(0.99 0 0);
+    --he-trade: oklch(0.605 0.22 25);
+  }
+
+  /* ========================================================================
+     Light Mode Neutrals & Derived Tokens
+     ======================================================================== */
+  :root,
+  .light,
+  [data-theme="light"] {
+    color-scheme: light;
+
+    /* Canvas & 4-Tier Surface Hierarchy */
+    --he-bg: oklch(0.972 0.003 250);
+    --he-surface-1: oklch(1 0 0);
+    --he-surface-2: oklch(0.962 0.004 250);
+    --he-surface-3: oklch(0.936 0.006 250);
+    --he-overlay: oklch(1 0 0);
+
+    /* Arco 4-Tier Text Hierarchy */
+    --he-text-1: oklch(0.175 0.008 260);
+    --he-text-2: oklch(0.415 0.014 255);
+    --he-text-3: oklch(0.585 0.014 255);
+    --he-text-4: oklch(0.76 0.01 255);
+
+    /* Arco 3-Tier Borders */
+    --he-border-1: oklch(0.925 0.005 255);
+    --he-border-2: oklch(0.875 0.008 255);
+    --he-border-3: oklch(0.79 0.01 255);
+
+    /* Interactive Neutral Fills */
+    --he-fill-1: oklch(0.96 0.004 255);
+    --he-fill-2: oklch(0.93 0.006 255);
+    --he-fill-3: oklch(0.89 0.008 255);
+
+    --he-focus: var(--he-credit);
+    --he-backdrop: rgba(15, 18, 25, 0.48);
+
+    /* Light Mode Layered Precision Shadows */
+    --he-shadow-surface:
+      0 1px 2px 0 rgba(16, 24, 40, 0.04),
+      0 2px 6px 0 rgba(16, 24, 40, 0.03);
+    --he-shadow-card-hover:
+      0 8px 24px -4px rgba(16, 24, 40, 0.08),
+      0 2px 6px -1px rgba(16, 24, 40, 0.04);
+    --he-shadow-overlay:
+      0 16px 40px -8px rgba(16, 24, 40, 0.14),
+      0 4px 12px -2px rgba(16, 24, 40, 0.06);
+
+    /* Dynamic OKLAB Color Mixing */
+    --he-brand-hover: color-mix(in oklab, var(--he-brand) 92%, var(--he-brand-foreground) 8%);
+    --he-brand-soft: color-mix(in oklab, var(--he-brand) 22%, transparent);
+    --he-brand-soft-fg: color-mix(in oklab, var(--he-brand) 55%, var(--he-text-1) 45%);
+
+    --he-ink-hover: color-mix(in oklab, var(--he-ink) 86%, var(--he-ink-foreground) 14%);
+
+    --he-trade-hover: color-mix(in oklab, var(--he-trade) 88%, black 12%);
+    --he-trade-soft: color-mix(in oklab, var(--he-trade) 12%, transparent);
+    --he-trade-soft-fg: color-mix(in oklab, var(--he-trade) 82%, var(--he-text-1) 18%);
+
+    --he-trust-soft: color-mix(in oklab, var(--he-trust) 13%, transparent);
+    --he-trust-soft-fg: color-mix(in oklab, var(--he-trust) 78%, var(--he-text-1) 22%);
+
+    --he-credit-soft: color-mix(in oklab, var(--he-credit) 12%, transparent);
+    --he-credit-soft-fg: color-mix(in oklab, var(--he-credit) 80%, var(--he-text-1) 20%);
+
+    --he-warning-soft: color-mix(in oklab, var(--he-warning) 16%, transparent);
+    --he-warning-soft-fg: color-mix(in oklab, var(--he-warning) 62%, var(--he-text-1) 38%);
+
+    --he-danger-hover: color-mix(in oklab, var(--he-danger) 88%, black 12%);
+    --he-danger-soft: color-mix(in oklab, var(--he-danger) 12%, transparent);
+    --he-danger-soft-fg: color-mix(in oklab, var(--he-danger) 80%, var(--he-text-1) 20%);
+
+    --he-glass-bg: rgba(255, 255, 255, 0.82);
+  }
+
+  /* ========================================================================
+     Dark Mode Neutrals & Derived Tokens (HeroUI Hairline Glass Elevation)
+     ======================================================================== */
+  .dark,
+  [data-theme="dark"] {
+    color-scheme: dark;
+
+    --he-bg: oklch(0.135 0.006 260);
+    --he-surface-1: oklch(0.178 0.008 260);
+    --he-surface-2: oklch(0.215 0.009 260);
+    --he-surface-3: oklch(0.255 0.011 260);
+    --he-overlay: oklch(0.205 0.01 260);
+
+    --he-ink: oklch(0.955 0.004 260);
+    --he-ink-foreground: oklch(0.145 0.008 260);
+
+    --he-text-1: oklch(0.96 0.004 260);
+    --he-text-2: oklch(0.76 0.008 260);
+    --he-text-3: oklch(0.58 0.01 260);
+    --he-text-4: oklch(0.41 0.008 260);
+
+    --he-border-1: oklch(0.26 0.008 260);
+    --he-border-2: oklch(0.32 0.01 260);
+    --he-border-3: oklch(0.40 0.012 260);
+
+    --he-fill-1: oklch(0.22 0.008 260);
+    --he-fill-2: oklch(0.265 0.01 260);
+    --he-fill-3: oklch(0.32 0.012 260);
+
+    --he-focus: var(--he-brand);
+    --he-backdrop: rgba(0, 0, 0, 0.68);
+
+    /* Deep mode: hairline top highlight instead of muddy drop shadow */
+    --he-shadow-surface:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+      0 2px 8px rgba(0, 0, 0, 0.35);
+    --he-shadow-card-hover:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+      0 14px 32px -6px rgba(0, 0, 0, 0.55);
+    --he-shadow-overlay:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+      0 24px 48px -8px rgba(0, 0, 0, 0.72);
+
+    --he-brand-hover: color-mix(in oklab, var(--he-brand) 90%, white 10%);
+    --he-brand-soft: color-mix(in oklab, var(--he-brand) 16%, transparent);
+    --he-brand-soft-fg: color-mix(in oklab, var(--he-brand) 88%, white 12%);
+
+    --he-ink-hover: color-mix(in oklab, var(--he-ink) 88%, var(--he-ink-foreground) 12%);
+
+    --he-trade-hover: color-mix(in oklab, var(--he-trade) 88%, white 12%);
+    --he-trade-soft: color-mix(in oklab, var(--he-trade) 18%, transparent);
+    --he-trade-soft-fg: color-mix(in oklab, var(--he-trade) 82%, white 18%);
+
+    --he-trust-soft: color-mix(in oklab, var(--he-trust) 16%, transparent);
+    --he-trust-soft-fg: color-mix(in oklab, var(--he-trust) 80%, white 20%);
+
+    --he-credit-soft: color-mix(in oklab, var(--he-credit) 18%, transparent);
+    --he-credit-soft-fg: color-mix(in oklab, var(--he-credit) 80%, white 20%);
+
+    --he-warning-soft: color-mix(in oklab, var(--he-warning) 18%, transparent);
+    --he-warning-soft-fg: color-mix(in oklab, var(--he-warning) 85%, white 15%);
+
+    --he-danger-hover: color-mix(in oklab, var(--he-danger) 88%, white 12%);
+    --he-danger-soft: color-mix(in oklab, var(--he-danger) 18%, transparent);
+    --he-danger-soft-fg: color-mix(in oklab, var(--he-danger) 82%, white 18%);
+
+    --he-glass-bg: rgba(24, 25, 31, 0.78);
+  }
+}

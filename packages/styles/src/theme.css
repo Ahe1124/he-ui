@@ -1,0 +1,60 @@
+/* Tailwind CSS v4 @theme inline bridge */
+@theme inline {
+  --color-he-bg: var(--he-bg);
+  --color-he-surface-1: var(--he-surface-1);
+  --color-he-surface-2: var(--he-surface-2);
+  --color-he-surface-3: var(--he-surface-3);
+  --color-he-overlay: var(--he-overlay);
+
+  --color-he-text-1: var(--he-text-1);
+  --color-he-text-2: var(--he-text-2);
+  --color-he-text-3: var(--he-text-3);
+  --color-he-text-4: var(--he-text-4);
+
+  --color-he-border-1: var(--he-border-1);
+  --color-he-border-2: var(--he-border-2);
+  --color-he-border-3: var(--he-border-3);
+
+  --color-he-fill-1: var(--he-fill-1);
+  --color-he-fill-2: var(--he-fill-2);
+  --color-he-fill-3: var(--he-fill-3);
+
+  --color-he-brand: var(--he-brand);
+  --color-he-brand-fg: var(--he-brand-foreground);
+  --color-he-brand-soft: var(--he-brand-soft);
+  --color-he-brand-soft-fg: var(--he-brand-soft-fg);
+
+  --color-he-ink: var(--he-ink);
+  --color-he-ink-fg: var(--he-ink-foreground);
+
+  --color-he-trade: var(--he-trade);
+  --color-he-trade-fg: var(--he-trade-foreground);
+  --color-he-trade-soft: var(--he-trade-soft);
+  --color-he-trade-soft-fg: var(--he-trade-soft-fg);
+
+  --color-he-trust: var(--he-trust);
+  --color-he-trust-soft: var(--he-trust-soft);
+  --color-he-trust-soft-fg: var(--he-trust-soft-fg);
+
+  --color-he-credit: var(--he-credit);
+  --color-he-credit-soft: var(--he-credit-soft);
+  --color-he-credit-soft-fg: var(--he-credit-soft-fg);
+
+  --color-he-warning: var(--he-warning);
+  --color-he-danger: var(--he-danger);
+
+  --radius-he-xs: var(--he-radius-xs);
+  --radius-he-sm: var(--he-radius-sm);
+  --radius-he-md: var(--he-radius-md);
+  --radius-he-lg: var(--he-radius-lg);
+  --radius-he-xl: var(--he-radius-xl);
+  --radius-he-2xl: var(--he-radius-2xl);
+  --radius-he-control: var(--he-radius-control);
+  --radius-he-card: var(--he-radius-card);
+
+  --shadow-he-surface: var(--he-shadow-surface);
+  --shadow-he-overlay: var(--he-shadow-overlay);
+
+  --ease-he-fluid: var(--he-ease-fluid);
+  --ease-he-spring: var(--he-ease-spring);
+}

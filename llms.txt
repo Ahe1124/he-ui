@@ -1,0 +1,67 @@
+# He UI (`he-ui`) — AI Context Index
+
+> Commerce-grade React 19 UI library combining HeroUI v3 (Tailwind v4 CSS-first, OKLCH, React Aria Components), Arco Design (4-tier neutrals, AppShell/Grid/Space/Statistic/Descriptions/Table), and Xianyu / Chinese E-Commerce UI standards.
+
+## Packages
+- `@he-ui/styles`: CSS-first design tokens (`tokens.css`), Tailwind v4 `@theme inline` (`theme.css`), base utilities (`base.css`), and BEM component styles (`components.css`).
+- `@he-ui/react`: React 19 components built on `react-aria-components` and `@he-ui/styles`. Zero Provider required for standard usage; optional `ToastProvider` for imperative notifications.
+
+## HTML Theme Attributes (3-Axis Programmable Theme)
+- `data-theme`: `"light"` (default) | `"dark"`
+- `data-skin`: `"xianyu"` (default, Idle Gold + Obsidian Ink) | `"dewu"` (Aurora Teal) | `"rednote"` (Coral Rose) | `"enterprise"` (Indigo Blue)
+- `data-density`: `"compact"` (32px) | `"comfortable"` (default, 36px) | `"spacious"` (42px)
+- `data-radius`: `"sharp"` | `"balanced"` (default) | `"soft"`
+
+## Exports from `@he-ui/react`
+
+### Commerce Components
+- `Price`: `{ value, originalPrice?, size?: "sm"|"md"|"lg"|"xl", tone?: "trade"|"ink"|"brand", prefixTag?, showSaved?, hideZeroDecimals? }` (Enforces 70% `¥` scale & `tabular-nums`)
+- `CommerceTag`: `{ kind?: "promo"|"service"|"trust"|"condition"|"ai", icon?, children }`
+- `CommerceTagGroup`: `{ max?: number (default 2), children }`
+- `TrustBadge`: `{ type?: "credit"|"verified"|"official"|"local"|"fast-ship", label, score? }`
+- `SocialProof`: `{ avatars?: { name: string; color?: string }[], text: string }`
+- `ProductCard`: Compound (`ProductCard`, `ProductCard.Media`, `ProductCard.Body`, `ProductCard.Title`, `ProductCard.Tags`, `ProductCard.PriceRow`, `ProductCard.Seller`). Supports `layout?: "waterfall" | "shelf"`.
+- `ActionBar`: `{ actions?: ActionBarIconItem[], secondaryCta?: ActionBarCta, primaryCta?: ActionBarCta, priceSummary?: ReactNode, sticky?: boolean }`
+- `SkuSelector`: `{ label?, options: SkuOption[], value?, defaultValue?, onChange? }`
+- `MarketTrend`: `{ title?, currentPrice, avgPrice, minPrice, maxPrice, retentionRate?, trendPercent?, history: { date: string; price: number }[] }`
+- `OrderSteps`: `{ steps: { title: string; desc?: string; time?: string; status: "done"|"current"|"pending" }[] }`
+
+### General & Layout (HeroUI v3 + Arco)
+- `Button`: `{ variant?: "brand"|"ink"|"trade"|"secondary"|"soft"|"outline"|"ghost"|"danger", size?: "sm"|"md"|"lg", shape?: "default"|"pill", isLoading?, isIconOnly?, fullWidth?, startContent?, endContent? }`
+- `ButtonGroup`
+- `Surface`: `{ level?: 1|2|3|"overlay", bordered?, interactive? }`
+- `Card`: Compound (`Card`, `Card.Header`, `Card.Title`, `Card.Description`, `Card.Content`, `Card.Footer`)
+- `AppShell`: Compound (`AppShell`, `AppShell.Header`, `AppShell.Sider`, `AppShell.Content`)
+- `Grid`, `Space`, `Separator`, `Masonry`
+
+### Forms, Navigation & Data Display
+- `Input`, `SearchBar`, `Switch`, `Checkbox`
+- `Tabs`: Compound (`Tabs`, `Tabs.List`, `Tabs.Tab`, `Tabs.Panel`)
+- `Modal`: Compound (`Modal`, `Modal.Header`, `Modal.Body`, `Modal.Footer`)
+- `ToastProvider`, `useToast`
+- `Badge`, `Avatar`, `AvatarGroup`, `Skeleton`
+- `Statistic`, `Descriptions`, `Table`
+
+## Quick Usage
+```tsx
+import "@he-ui/styles";
+import { ProductCard, Price, CommerceTagGroup, CommerceTag } from "@he-ui/react";
+
+<ProductCard layout="waterfall" interactive onPress={() => {}}>
+  <ProductCard.Media aspectRatio="3/4" topLeftBadge={<CommerceTag kind="ai">AI 捡漏</CommerceTag>}>
+    <img src="..." alt="..." />
+  </ProductCard.Media>
+  <ProductCard.Body>
+    <ProductCard.Title>99新个人自用徕卡微单相机</ProductCard.Title>
+    <ProductCard.Tags>
+      <CommerceTagGroup max={2}>
+        <CommerceTag kind="condition">99新</CommerceTag>
+        <CommerceTag kind="trust">验货宝</CommerceTag>
+      </CommerceTagGroup>
+    </ProductCard.Tags>
+    <ProductCard.PriceRow>
+      <Price value={4299} originalPrice={5699} tone="trade" />
+    </ProductCard.PriceRow>
+  </ProductCard.Body>
+</ProductCard>
+```

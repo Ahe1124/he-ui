@@ -1,0 +1,19 @@
+{
+  "name": "@he-ui/styles",
+  "version": "0.1.0",
+  "description": "Tailwind CSS v4 & CSS-first OKLCH design tokens and commerce-grade component styles for He UI",
+  "license": "MIT",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.css",
+    "./tokens.css": "./src/tokens.css",
+    "./theme.css": "./src/theme.css",
+    "./base.css": "./src/base.css",
+    "./components.css": "./src/components.css"
+  },
+  "files": [
+    "src"
+  ]
+}
